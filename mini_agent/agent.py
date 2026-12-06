@@ -154,6 +154,11 @@ class Agent:
     trace: list = field(default_factory=list)
 
     def run(self, task: str) -> str:
+        """Run a task. "A then B" is split into steps that run in order."""
+        answers = [self._run_one(part) for part in re.split(r"\s+(?:and then|then)\s+", task)]
+        return " | ".join(answers)
+
+    def _run_one(self, task: str) -> str:
         step = plan(task)
         self.trace.append(f"Thought: {step.thought}")
         if step.tool is None:
