@@ -174,7 +174,24 @@ class Agent:
         return answer
 
 
+def chat() -> None:
+    """Interactive mode: type tasks one by one, 'quit' to stop."""
+    agent = Agent()
+    while True:
+        try:
+            task = input("you> ").strip()
+        except EOFError:
+            break
+        if task.lower() in ("quit", "exit"):
+            break
+        if task:
+            print("agent>", agent.run(task))
+
+
 def main() -> None:
+    if sys.argv[1:] == ["-i"]:
+        chat()
+        return
     task = " ".join(sys.argv[1:]) or "what is (12 * 7) + 5"
     agent = Agent()
     agent.run(task)
