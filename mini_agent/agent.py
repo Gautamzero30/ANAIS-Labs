@@ -123,6 +123,10 @@ def plan(task: str) -> Step:
     if m:
         return Step("This is a unit conversion.", "convert", m.groups())
 
+    m = re.search(r"([\d.]+)\s*%\s*of\s*([\d.]+)", t)
+    if m:
+        return Step("This is a percentage.", "calculator", (f"{m.group(1)} / 100 * {m.group(2)}",))
+
     m = re.search(r"remember(?: that)?\s+(.+)", task, re.IGNORECASE)
     if m:
         return Step("The user wants me to keep a fact.", "remember", (m.group(1),))
