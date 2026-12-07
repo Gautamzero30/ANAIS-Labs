@@ -92,6 +92,13 @@ def recall() -> str:
     return "; ".join(facts) if facts else "nothing yet"
 
 
+def forget() -> str:
+    """Delete every saved fact."""
+    if MEMORY_FILE.exists():
+        MEMORY_FILE.unlink()
+    return "memory cleared"
+
+
 def word_count(text: str) -> str:
     """Count the words in a piece of text."""
     return str(len(text.split()))
@@ -102,6 +109,7 @@ TOOLS = {
     "convert": convert,
     "remember": remember,
     "recall": recall,
+    "forget": forget,
     "word_count": word_count,
 }
 
@@ -130,6 +138,9 @@ def plan(task: str) -> Step:
     m = re.search(r"remember(?: that)?\s+(.+)", task, re.IGNORECASE)
     if m:
         return Step("The user wants me to keep a fact.", "remember", (m.group(1),))
+
+    if re.search(r"\bforget\b|clear (your )?memory", t):
+        return Step("The user wants me to clear my memory.", "forget")
 
     if re.search(r"what do you (remember|know)|recall", t):
         return Step("The user asks what I have saved.", "recall")
