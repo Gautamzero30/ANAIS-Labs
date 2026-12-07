@@ -34,6 +34,18 @@ class AgentTest(unittest.TestCase):
         agent.Agent().run("remember that the lab is due friday")
         self.assertEqual(agent.Agent().run("what do you remember"), "the lab is due friday")
 
+    def test_percentage(self):
+        self.assertEqual(agent.Agent().run("what is 15% of 80"), "12.0")
+
+    def test_multi_step(self):
+        answer = agent.Agent().run("what is 2 + 3 then convert 5 kg to lb")
+        self.assertEqual(answer, "5 | 11.023 lb")
+
+    def test_forget(self):
+        agent.Agent().run("remember that tests are fun")
+        agent.Agent().run("forget everything")
+        self.assertEqual(agent.Agent().run("what do you remember"), "nothing yet")
+
     def test_unknown_task(self):
         bot = agent.Agent()
         bot.run("tell me a joke")

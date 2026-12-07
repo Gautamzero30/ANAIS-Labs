@@ -9,4 +9,4 @@ Labs for ANAIS by Naami
 
 All notebooks are designed for Google Colab with a T4 GPU runtime. Run the cells from top to bottom.
 
-`mini_agent/` is a small offline tool-using agent (think, act, observe) with a rule-based planner. Run `python mini_agent/agent.py "what is (12 * 7) + 5"`.
+`mini_agent/` is a small offline tool-using agent (think, act, observe) with a rule-based planner. Run `python mini_agent/agent.py "what is 15% of 80 then convert 10 km to miles"`, add `--json` for a JSON trace, or `-i` to chat. Tests: `python -m unittest mini_agent/test_agent.py`.
