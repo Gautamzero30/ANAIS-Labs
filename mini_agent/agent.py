@@ -192,9 +192,14 @@ def main() -> None:
     if sys.argv[1:] == ["-i"]:
         chat()
         return
-    task = " ".join(sys.argv[1:]) or "what is (12 * 7) + 5"
+    args = sys.argv[1:]
+    as_json = "--json" in args
+    task = " ".join(a for a in args if a != "--json") or "what is (12 * 7) + 5"
     agent = Agent()
-    agent.run(task)
+    answer = agent.run(task)
+    if as_json:
+        print(json.dumps({"task": task, "answer": answer, "trace": agent.trace}, indent=2))
+        return
     print(f"Task: {task}")
     print("\n".join(agent.trace))
 
