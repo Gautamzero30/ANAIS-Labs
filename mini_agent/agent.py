@@ -104,6 +104,11 @@ def word_count(text: str) -> str:
     return str(len(text.split()))
 
 
+def list_tools() -> str:
+    """Name every tool with the first line of its docstring."""
+    return "; ".join(f"{name}: {fn.__doc__.splitlines()[0]}" for name, fn in TOOLS.items())
+
+
 TOOLS = {
     "calculator": calculator,
     "convert": convert,
@@ -111,6 +116,7 @@ TOOLS = {
     "recall": recall,
     "forget": forget,
     "word_count": word_count,
+    "list_tools": list_tools,
 }
 
 
@@ -144,6 +150,9 @@ def plan(task: str) -> Step:
 
     if re.search(r"what do you (remember|know)|recall", t):
         return Step("The user asks what I have saved.", "recall")
+
+    if re.search(r"what can you do|\bhelp\b|list (your )?tools", t):
+        return Step("The user asks which tools I have.", "list_tools")
 
     m = re.search(r"count the words in\s+(.+)", task, re.IGNORECASE)
     if m:
