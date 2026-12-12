@@ -104,6 +104,14 @@ def word_count(text: str) -> str:
     return str(len(text.split()))
 
 
+def average(numbers: str) -> str:
+    """Average a list of numbers."""
+    values = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", numbers)]
+    if not values:
+        raise ValueError("no numbers to average")
+    return str(round(sum(values) / len(values), 6))
+
+
 def list_tools() -> str:
     """Name every tool with the first line of its docstring."""
     return "; ".join(f"{name}: {fn.__doc__.splitlines()[0]}" for name, fn in TOOLS.items())
@@ -116,6 +124,7 @@ TOOLS = {
     "recall": recall,
     "forget": forget,
     "word_count": word_count,
+    "average": average,
     "list_tools": list_tools,
 }
 
@@ -150,6 +159,10 @@ def plan(task: str) -> Step:
 
     if re.search(r"what do you (remember|know)|recall", t):
         return Step("The user asks what I have saved.", "recall")
+
+    m = re.search(r"(?:average|mean) of\s+(.+)", t)
+    if m:
+        return Step("The user wants an average.", "average", (m.group(1),))
 
     if re.search(r"what can you do|\bhelp\b|list (your )?tools", t):
         return Step("The user asks which tools I have.", "list_tools")
