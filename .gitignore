@@ -224,3 +224,6 @@ __marimo__/
 
 # VS Code extension runtime files (machine-specific, not part of the labs)
 .github/modernize/
+
+# mini_agent local memory
+mini_agent/memory.json
