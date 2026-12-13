@@ -1,0 +1,10 @@
+# Packages used by the notebooks in this repo (Colab already has most of them).
+ipython
+matplotlib
+networkx
+numpy
+pillow
+torch
+torch_geometric
+torchvision
+tqdm
