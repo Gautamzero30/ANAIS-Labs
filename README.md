@@ -8,3 +8,5 @@ Labs for ANAIS by Naami
 | [GNN_Tutorial.ipynb](GNN_Tutorial.ipynb) | Graph neural networks: the WL test, message passing, GIN/GCN/GAT layers, node classification on Cora, random-walk encodings and graph diffusion | Exercises 1–8 |
 
 All notebooks are designed for Google Colab with a T4 GPU runtime. Run the cells from top to bottom.
+
+`mini_agent/` is a small offline tool-using agent (think, act, observe) with a rule-based planner. Run `python mini_agent/agent.py "what is (12 * 7) + 5"`.
