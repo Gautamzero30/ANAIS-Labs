@@ -46,6 +46,15 @@ class AgentTest(unittest.TestCase):
         agent.Agent().run("forget everything")
         self.assertEqual(agent.Agent().run("what do you remember"), "nothing yet")
 
+    def test_average(self):
+        self.assertEqual(agent.Agent().run("average of 3, 4 and 8"), "5.0")
+        self.assertEqual(agent.Agent().run("mean of -2 and 2.5"), "0.25")
+
+    def test_list_tools(self):
+        answer = agent.Agent().run("what can you do")
+        for name in agent.TOOLS:
+            self.assertIn(name, answer)
+
     def test_unknown_task(self):
         bot = agent.Agent()
         bot.run("tell me a joke")
