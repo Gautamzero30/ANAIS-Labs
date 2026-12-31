@@ -6,6 +6,7 @@ Labs for ANAIS by Naami
 | [ANAIS_crooked_scanner_student.ipynb](ANAIS_crooked_scanner_student.ipynb) | CNNs on the Devanagari Handwritten Character Dataset (DHCD): classification, rotation estimation and data augmentation | Exercises 1–5 and the discussion answers |
 | [lab_exercise2_vae.ipynb](lab_exercise2_vae.ipynb) | Autoencoders, overcomplete autoencoders, VAEs and latent-space classification on DHCD | Autoencoder architecture and a classifier-head comparison on the latent space |
 | [GNN_Tutorial.ipynb](GNN_Tutorial.ipynb) | Graph neural networks: the WL test, message passing, GIN/GCN/GAT layers, node classification on Cora, random-walk encodings and graph diffusion | Exercises 1–8 |
+| [gfm_practical.ipynb](gfm_practical.ipynb) | Graph foundation models: exact SBM posteriors, a label-permutation-equivariant Mini-GFM, training on synthetic SBM priors and transfer to Cora, CiteSeer and WebKB without node features | All tasks and the discussion answers |
 
 All notebooks are designed for Google Colab with a T4 GPU runtime. Run the cells from top to bottom.
 
